@@ -163,4 +163,304 @@ NULL represents a missing or unknown value. It is different from zero or an empt
 | Example: Microsoft Access                  | Example: MySQL, Oracle, SQLite        |
 
 **Important:** RDBMS is a type of DBMS. Every RDBMS is a DBMS, but not every DBMS is an RDBMS.
+# **Database Concepts with Examples**
+
+A database is an organized collection of data. To work with databases effectively, we need to understand some basic concepts such as tables, rows, columns, keys, constraints, and relationships.
+
+Let's understand everything using a simple **College Database** example.
+
+## **1. Database**
+
+A database is a collection of related tables that store information in an organized way.
+
+**Example:** A college database may contain:
+
+- Students
+- Teachers
+- Courses
+- Marks
+- Attendance
+
+## **2. Table**
+
+A table is a collection of related data arranged in rows and columns.
+
+Example: `Students` table.
+
+| Student_ID | Name  | Age | City      |
+| ---------- | ----- | --- | --------- |
+| 101        | Ravi  | 20  | Chennai   |
+| 102        | Priya | 21  | Hyderabad |
+| 103        | Arun  | 19  | Bangalore |
+
+Here, `Students` is the table name.
+
+## **3. Row (Record)**
+
+A row represents one complete record in a table.
+
+Example:
+
+| Student_ID | Name | Age | City    |
+| ---------- | ---- | --- | ------- |
+| 101        | Ravi | 20  | Chennai |
+
+This entire row represents one student's information.
+
+## **4. Column (Field)**
+
+A column represents a particular type of information stored in a table.
+
+In our Students table, the columns are:
+
+- Student_ID
+- Name
+- Age
+- City
+
+For example, the `Name` column stores student names.
+
+["Understanding Databases: A Beginner's Guide" | Anshul E. posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/Q27GR15o_f4edvbDB36ZRD4-cIUa5AZvhizQ3jt3F86FK3_5LxxGas-4jq5o_p7VVMt8LmYUjRP9m2iiUXPtUkL6ZFF_n1neZO-xyRyDOGfMR_m0DpQd8Q3zibfSAacK1c6lpzWeZoRKegFmrgntcXI5RkhJbHN7o4RcZiR0hYA?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/posts/anshul-egbert-dass_2-understanding-databases-tables-rows-activity-7365331811691847681-jSqQ?utm_source=chatgpt.com)
+
+## **5. Primary Key**
+
+A Primary Key is a column (or combination of columns) that uniquely identifies each record in a table.
+
+Example:
+
+| Student_ID (PK) | Name  | Age |
+| --------------- | ----- | --- |
+| 101             | Ravi  | 20  |
+| 102             | Priya | 21  |
+| 103             | Arun  | 19  |
+
+Here, `Student_ID` is the Primary Key.
+
+**Rules:**
+
+- It must contain unique values.
+- It cannot contain NULL values.
+- A table has only one Primary Key constraint, but it can consist of multiple columns (composite primary key).
+
+## **6. Foreign Key**
+
+A Foreign Key is a column in one table that refers to a Primary Key or suitable UNIQUE key in another table.
+
+Example:
+
+**Students Table**
+
+| Student_ID (PK) | Name  |
+| --------------- | ----- |
+| 101             | Ravi  |
+| 102             | Priya |
+| 103             | Arun  |
+
+**Marks Table**
+
+| Mark_ID (PK) | Student_ID (FK) | Subject | Marks |
+| ------------ | --------------- | ------- | ----- |
+| 1            | 101             | Java    | 85    |
+| 2            | 101             | Python  | 90    |
+| 3            | 102             | Java    | 80    |
+| 4            | 103             | SQL     | 95    |
+
+Here:
+
+- `Student_ID` is the Primary Key in Students.
+- `Student_ID` is the Foreign Key in Marks.
+- The Foreign Key connects the two tables.
+
+[Database Management Week 2. Entity-Relationship (ER) Modeling | by Ayoade Akintayo (PhD) | Medium](https://images.openai.com/static-rsc-4/Czh8fE_E1PX0kgUqIIP8N1G8yHXffTn0v4XN4GGIv1Q-PagLAg9pYlbpKo9ztruakFK0txTzxFksd0hVJlnwTaUe3ljGvmNXaCLD_AcptsATTfiY7UBvW0iz2LkxBjJthZaIgYsT421QBcwrazzx0gSpdx9Te82H0FpAqErH2Wk?purpose=inline)
+
+[medium.com](https://medium.com/%40ayoadeakin234/database-management-week-2-6119e11ed904?utm_source=chatgpt.com)
+
+## **7. Relationships**
+
+A relationship describes how two tables are connected.
+
+There are three main types of relationships.
+
+### **A. One-to-One (1:1)**
+
+One record in the first table is connected to one record in the second table.
+
+Example: Person and Passport.
+
+| Person_ID | Person_Name |
+| --------- | ----------- |
+| 1         | Ravi        |
+| 2         | Priya       |
+
+| Passport_ID | Person_ID (FK) |
+| ----------- | -------------- |
+| 501         | 1              |
+| 502         | 2              |
+
+One person has one passport in this example.
+
+### **B. One-to-Many (1:N)**
+
+One record in the first table can be connected to multiple records in the second table.
+
+Example: Students and Marks.
+
+| Student_ID | Name  |
+| ---------- | ----- |
+| 101        | Ravi  |
+| 102        | Priya |
+
+| Mark_ID | Student_ID (FK) | Subject |
+| ------- | --------------- | ------- |
+| 1       | 101             | Java    |
+| 2       | 101             | Python  |
+| 3       | 101             | SQL     |
+| 4       | 102             | Java    |
+
+One student can have multiple marks records.
+
+### **C. Many-to-Many (M:N)**
+
+Many records in one table can be connected to many records in another table.
+
+Example: Students and Courses.
+
+- One student can enroll in multiple courses.
+- One course can have multiple students.
+
+We use an intermediate table called `Student_Courses` to establish this relationship.
+
+[Relações muitos-para-muitos: Um guia para o design de bancos de dados | DataCamp](https://images.openai.com/static-rsc-4/8nuUDM_2M9HeSxsswKo0NparKIZLtbDlmGSq7mMzQsDrEjL1cL5eIx7mc6UWYee0rxQv4qCcgl1XNuT8UPDYor6WQxmWhRdNiw0gIyzdU4pSYHm43BqvJFzYk3ZAvCuxxBElyUHm7MVQW3HRKR7x7wlfnOefCsFOAvmBtGUQdHs?purpose=inline)
+
+[datacamp.com](https://www.datacamp.com/pt/blog/many-to-many-relationship?utm_source=chatgpt.com)
+
+## **8. Constraints**
+
+Constraints are rules applied to table columns to maintain the accuracy and reliability of data.
+
+Important SQL constraints:
+
+| Constraint  | Purpose                         |
+| ----------- | ------------------------------- |
+| PRIMARY KEY | Uniquely identifies each record |
+| FOREIGN KEY | Connects related tables         |
+| NOT NULL    | Does not allow NULL values      |
+| UNIQUE      | Does not allow duplicate values |
+| CHECK       | Checks a specified condition    |
+| DEFAULT     | Assigns a default value         |
+
+### **Example using SQLite**
+
+```
+CREATE TABLE Students (
+    Student_ID INTEGER PRIMARY KEY,
+    Name TEXT NOT NULL,
+    Age INTEGER CHECK(Age >= 18),
+    Email TEXT UNIQUE,
+    City TEXT DEFAULT 'Chennai'
+);
+```
+
+Explanation:
+
+- `Student_ID INTEGER PRIMARY KEY`: Every student gets a unique ID.
+- `Name TEXT NOT NULL`: Name cannot be NULL.
+- `Age CHECK(Age >= 18)`: Age must be at least 18.
+- `Email UNIQUE`: Duplicate email addresses are not allowed.
+- `City DEFAULT 'Chennai'`: If city is not provided, Chennai is assigned.
+
+## **9. NULL Values**
+
+NULL represents a missing or unknown value.
+
+Example:
+
+| Student_ID | Name  | Phone      |
+| ---------- | ----- | ---------- |
+| 101        | Ravi  | 9876543210 |
+| 102        | Priya | NULL       |
+| 103        | Arun  | 9123456780 |
+
+Priya's phone number is not available.
+
+**Important:** NULL is not the same as zero or an empty string.
+
+To check NULL values in SQL:
+
+```
+SELECT *
+FROM Students
+WHERE Phone IS NULL;
+```
+
+## **10. Schema**
+
+A schema is the structure or design of a database.
+
+It defines:
+
+- Table names
+- Column names
+- Data types
+- Primary keys
+- Foreign keys
+- Constraints
+
+For example, the structure of the Students table is its table schema.
+
+## **11. SQL Commands**
+
+SQL commands are used to communicate with and manage relational databases.
+
+There are five commonly taught categories:
+
+| Category | Full Form                    | Purpose                     | Examples               |
+| -------- | ---------------------------- | --------------------------- | ---------------------- |
+| DDL      | Data Definition Language     | Defines database structures | CREATE, ALTER, DROP    |
+| DML      | Data Manipulation Language   | Modifies table data         | INSERT, UPDATE, DELETE |
+| DQL      | Data Query Language          | Retrieves data              | SELECT                 |
+| DCL      | Data Control Language        | Controls permissions        | GRANT, REVOKE          |
+| TCL      | Transaction Control Language | Manages transactions        | COMMIT, ROLLBACK       |
+
+*Note: SQLite supports many common SQL commands, but commands such as GRANT and REVOKE are not supported in the same way as server-based databases.*
+
+## **12. Practical Example – SQLite Online Compiler**
+
+Let's create a simple Students table and execute SQL commands.
+
+**Step 1: Create a table**
+
+```
+CREATE TABLE Students (
+    Student_ID INTEGER PRIMARY KEY,
+    Name TEXT NOT NULL,
+    Age INTEGER,
+    City TEXT
+);
+```
+
+**Step 2: Insert records**
+
+```
+INSERT INTO Students VALUES
+(101, 'Ravi', 20, 'Chennai'),
+(102, 'Priya', 21, 'Hyderabad'),
+(103, 'Arun', 19, 'Bangalore');
+```
+
+**Step 3: Display records**
+
+```
+SELECT * FROM Students;
+```
+
+**Output:**
+
+| Student_ID | Name  | Age | City      |
+| ---------- | ----- | --- | --------- |
+| 101        | Ravi  | 20  | Chennai   |
+| 102        | Priya | 21  | Hyderabad |
+| 103        | Arun  | 19  | Bangalore |
 
