@@ -1,9 +1,3 @@
-Understood! We will take **one Students table**, insert the records once, and perform all SQL operations on that same table one by one.
-
-I'll provide 6 examples for each topic wherever applicable, with simple code and expected outputs. All queries are compatible with your **SQLite Online Compiler**.
-
-# **SQL Practical – Students Table**
-
 ## **Step 1: Create a table**
 
 ```
