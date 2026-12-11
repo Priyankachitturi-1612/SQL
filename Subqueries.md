@@ -314,44 +314,541 @@ Output:
 | Priya |
 | Sneha |
 
-## **5. Important operators used with subqueries**
+# **Multiple-Level Nested Queries in SQL**
 
-| Operator     | Purpose                          |
-| ------------ | -------------------------------- |
-| `=`          | Matches a single value           |
-| `>`          | Greater than                     |
-| `<`          | Less than                        |
-| `IN`         | Matches any value in a list      |
-| `NOT IN`     | Excludes matching values         |
-| `ANY`        | Compares with at least one value |
-| `ALL`        | Compares with every value        |
-| `EXISTS`     | Checks whether rows exist        |
-| `NOT EXISTS` | Checks whether rows do not exist |
+## **1. What is a Multiple-Level Nested Query?**
 
-Note: `ANY` and `ALL` are not supported in SQLite, so avoid those examples in your SQLite Online Compiler.
+A **Multiple-Level Nested Query** is a SQL query in which one subquery is written inside another subquery, creating two or more levels of nesting.
 
-## **6. Difference between JOIN and Subquery**
+In simple words, a query contains another query, and that inner query contains one more query.
 
-| JOIN                                       | Subquery                                      |
-| ------------------------------------------ | --------------------------------------------- |
-| Combines data from multiple tables.        | Uses one query inside another.                |
-| Uses JOIN conditions.                      | Uses parentheses.                             |
-| Can retrieve columns from multiple tables. | Can return values used by the outer query.    |
-| Often useful for combining related data.   | Often useful for filtering or comparing data. |
+For example:
 
-## **7. Practice Questions**
+- Level 1: Innermost query executes first.
+- Level 2: Middle query uses the Level 1 result.
+- Level 3: Outer query uses the Level 2 result.
 
-Try these 10 questions using the Students table above.
+**General syntax:**
 
-1. Find students who scored more than 80 marks using a subquery.
-2. Find the student who scored the minimum marks.
-3. Find students whose marks are greater than the average marks.
-4. Find students who belong to the IT department using a subquery.
-5. Find students whose age is equal to the maximum age.
-6. Find students who scored less than the maximum marks.
-7. Find students who belong to departments having more than one student.
-8. Find students whose marks are greater than their department's average marks.
-9. Find students who have the same age as Priya.
-10. Find students who do not belong to the HR department using a subquery.
+```
+SELECT column_name
+FROM table_name
+WHERE column_name = (
+    SELECT column_name
+    FROM table_name
+    WHERE column_name = (
+        SELECT column_name
+        FROM table_name
+        WHERE condition
+    )
+);
+```
 
-**Important teaching point:** Always explain the inner query first, calculate or display its result, and then execute the outer query. This makes subqueries much easier for beginners to understand.
+Let's understand with practical examples.
+
+## **2. Create tables**
+
+We will use the same Students table for all examples.
+
+**Step 1: Create table**
+
+```
+CREATE TABLE Students (
+    ID INTEGER,
+    Name TEXT,
+    Age INTEGER,
+    Department TEXT,
+    Marks INTEGER
+);
+```
+
+**Step 2: Insert values**
+
+```
+INSERT INTO Students VALUES
+(101, 'Ravi', 20, 'IT', 85),
+(102, 'Priya', 21, 'HR', 90),
+(103, 'Arun', 19, 'IT', 75),
+(104, 'Sneha', 22, 'HR', 95),
+(105, 'Kiran', 20, 'IT', 80),
+(106, 'Divya', 21, 'Sales', 88),
+(107, 'Manoj', 23, 'Sales', 70),
+(108, 'Anu', 20, 'HR', 92),
+(109, 'Rahul', 22, 'IT', 96),
+(110, 'Pooja', 21, 'Sales', 78);
+```
+
+**Step 3: Display table**
+
+```
+SELECT * FROM Students;
+```
+
+| ID  | Name  | Age | Department | Marks |
+| --- | ----- | --- | ---------- | ----- |
+| 101 | Ravi  | 20  | IT         | 85    |
+| 102 | Priya | 21  | HR         | 90    |
+| 103 | Arun  | 19  | IT         | 75    |
+| 104 | Sneha | 22  | HR         | 95    |
+| 105 | Kiran | 20  | IT         | 80    |
+| 106 | Divya | 21  | Sales      | 88    |
+| 107 | Manoj | 23  | Sales      | 70    |
+| 108 | Anu   | 20  | HR         | 92    |
+| 109 | Rahul | 22  | IT         | 96    |
+| 110 | Pooja | 21  | Sales      | 78    |
+
+# **3. Multiple-Level Nested Query Examples**
+
+## **Example 1: Find students who scored more than the average marks of the department having the highest average marks.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Marks
+FROM Students
+WHERE Marks > (
+    SELECT AVG(Marks)
+    FROM Students
+    WHERE Department = (
+        SELECT Department
+        FROM Students
+        GROUP BY Department
+        ORDER BY AVG(Marks) DESC
+        LIMIT 1
+    )
+);
+```
+
+**Execution step by step:**
+
+**Level 1 – Find the department with the highest average marks.**
+
+```
+SELECT Department
+FROM Students
+GROUP BY Department
+ORDER BY AVG(Marks) DESC
+LIMIT 1;
+```
+
+Output:
+
+| Department |
+| ---------- |
+| HR         |
+
+**Level 2 – Find the average marks of HR.**
+
+```
+SELECT AVG(Marks)
+FROM Students
+WHERE Department = 'HR';
+```
+
+Calculation:
+
+\\[ (90+95+92)/3=92.33 \\]
+
+Output:
+
+| AVG(Marks) |
+| ---------- |
+| 92.33      |
+
+**Level 3 – Find students who scored above 92.33.**
+
+```
+SELECT Name, Marks
+FROM Students
+WHERE Marks > 92.33;
+```
+
+Output:
+
+| Name  | Marks |
+| ----- | ----- |
+| Sneha | 95    |
+| Rahul | 96    |
+
+## **Example 2: Find students who belong to the department of the student who scored the second-highest marks.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Department, Marks
+FROM Students
+WHERE Department = (
+    SELECT Department
+    FROM Students
+    WHERE Marks = (
+        SELECT MAX(Marks)
+        FROM Students
+        WHERE Marks < (
+            SELECT MAX(Marks)
+            FROM Students
+        )
+    )
+);
+```
+
+**Execution:**
+
+Level 1: Find the highest marks.
+
+```
+SELECT MAX(Marks) FROM Students;
+```
+
+Output: 96
+
+Level 2: Find the second-highest marks.
+
+```
+SELECT MAX(Marks)
+FROM Students
+WHERE Marks < 96;
+```
+
+Output: 95
+
+Level 3: Find the department of the student who scored 95.
+
+```
+SELECT Department
+FROM Students
+WHERE Marks = 95;
+```
+
+Output: HR
+
+**Final Output:**
+
+| Name  | Department | Marks |
+| ----- | ---------- | ----- |
+| Priya | HR         | 90    |
+| Sneha | HR         | 95    |
+| Anu   | HR         | 92    |
+
+## **Example 3: Find students who scored more than the average marks of the oldest student's department.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Marks, Department
+FROM Students
+WHERE Marks > (
+    SELECT AVG(Marks)
+    FROM Students
+    WHERE Department = (
+        SELECT Department
+        FROM Students
+        WHERE Age = (
+            SELECT MAX(Age)
+            FROM Students
+        )
+    )
+);
+```
+
+**Execution:**
+
+Level 1: Find the maximum age.
+
+```
+SELECT MAX(Age) FROM Students;
+```
+
+Output: 23
+
+Level 2: Find the department of the oldest student.
+
+```
+SELECT Department
+FROM Students
+WHERE Age = 23;
+```
+
+Output: Sales
+
+Level 3: Find average marks of Sales.
+
+```
+SELECT AVG(Marks)
+FROM Students
+WHERE Department = 'Sales';
+```
+
+Calculation:
+
+\\[ (88+70+78)/3=78.67 \\]
+
+Final query finds students scoring above 78.67.
+
+**Output:**
+
+| Name  | Marks | Department |
+| ----- | ----- | ---------- |
+| Ravi  | 85    | IT         |
+| Priya | 90    | HR         |
+| Sneha | 95    | HR         |
+| Kiran | 80    | IT         |
+| Divya | 88    | Sales      |
+| Anu   | 92    | HR         |
+| Rahul | 96    | IT         |
+
+## **Example 4: Find students who scored more than the minimum marks of the department having the highest average marks.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Marks
+FROM Students
+WHERE Marks > (
+    SELECT MIN(Marks)
+    FROM Students
+    WHERE Department = (
+        SELECT Department
+        FROM Students
+        GROUP BY Department
+        ORDER BY AVG(Marks) DESC
+        LIMIT 1
+    )
+);
+```
+
+**Execution:**
+
+Level 1: Find the department with the highest average marks.
+
+Output: HR
+
+Level 2: Find minimum marks in HR.
+
+```
+SELECT MIN(Marks)
+FROM Students
+WHERE Department = 'HR';
+```
+
+Output: 90
+
+Level 3: Find students who scored more than 90.
+
+**Final Output:**
+
+| Name  | Marks |
+| ----- | ----- |
+| Sneha | 95    |
+| Anu   | 92    |
+| Rahul | 96    |
+
+## **Example 5: Find students who belong to the department having the lowest average marks.**
+
+2 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Department, Marks
+FROM Students
+WHERE Department = (
+    SELECT Department
+    FROM Students
+    GROUP BY Department
+    ORDER BY AVG(Marks) ASC
+    LIMIT 1
+);
+```
+
+**Inner Query:**
+
+```
+SELECT Department
+FROM Students
+GROUP BY Department
+ORDER BY AVG(Marks) ASC
+LIMIT 1;
+```
+
+Department averages:
+
+| Department | Average Marks |
+| ---------- | ------------- |
+| IT         | 84            |
+| HR         | 92.33         |
+| Sales      | 78.67         |
+
+Output: Sales
+
+**Outer Query Output:**
+
+| Name  | Department | Marks |
+| ----- | ---------- | ----- |
+| Divya | Sales      | 88    |
+| Manoj | Sales      | 70    |
+| Pooja | Sales      | 78    |
+
+## **Example 6: Find the department whose highest-scoring student is also the oldest student in the entire college.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Department
+FROM Students
+WHERE Marks = (
+    SELECT MAX(Marks)
+    FROM Students
+    WHERE Age = (
+        SELECT MAX(Age)
+        FROM Students
+    )
+);
+```
+
+Execution:
+
+Level 1: Find the maximum age.
+
+```
+SELECT MAX(Age) FROM Students;
+```
+
+Output: 23
+
+Level 2: Find the highest marks among students aged 23.
+
+```
+SELECT MAX(Marks)
+FROM Students
+WHERE Age = 23;
+```
+
+Output: 70
+
+Level 3: Find the department of the student who scored 70.
+
+```
+SELECT Department
+FROM Students
+WHERE Marks = 70;
+```
+
+Output: Sales
+
+**Final Output:**
+
+| Department |
+| ---------- |
+| Sales      |
+
+## **Example 7: Find students who scored more than the average marks of the department having the youngest student.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Marks
+FROM Students
+WHERE Marks > (
+    SELECT AVG(Marks)
+    FROM Students
+    WHERE Department = (
+        SELECT Department
+        FROM Students
+        WHERE Age = (
+            SELECT MIN(Age)
+            FROM Students
+        )
+    )
+);
+```
+
+Execution:
+
+1. Minimum age = 19.
+2. Department of the youngest student = IT.
+3. Average IT marks = (85 + 75 + 80 + 96) / 4 = 84.
+
+**Final Output:**
+
+| Name  | Marks |
+| ----- | ----- |
+| Ravi  | 85    |
+| Priya | 90    |
+| Sneha | 95    |
+| Divya | 88    |
+| Anu   | 92    |
+| Rahul | 96    |
+
+## **Example 8: Find students who scored the third-highest distinct marks.**
+
+3 levels
+
+**SQL Code:**
+
+```
+SELECT Name, Marks
+FROM Students
+WHERE Marks = (
+    SELECT MAX(Marks)
+    FROM Students
+    WHERE Marks < (
+        SELECT MAX(Marks)
+        FROM Students
+        WHERE Marks < (
+            SELECT MAX(Marks)
+            FROM Students
+        )
+    )
+);
+```
+
+Execution:
+
+| Level   | Query result |
+| ------- | ------------ |
+| Level 1 | 96           |
+| Level 2 | 95           |
+| Level 3 | 92           |
+
+**Final Output:**
+
+| Name | Marks |
+| ---- | ----- |
+| Anu  | 92    |
+
+# **4. Understanding the execution flow**
+
+This is how multiple-level nested queries work:
+
+## **Three-level nested query**
+
+**Level 1 – Innermost query**
+
+Find the required value from the table.
+
+Executes first
+
+**Level 2 – Middle query**
+
+Uses the result from Level 1 to calculate another result.
+
+Executes second
+
+**Level 3 – Outer query**
+
+Uses the result from Level 2 to retrieve final records.
+
+
+
