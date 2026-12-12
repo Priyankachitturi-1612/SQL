@@ -1,4 +1,4 @@
-# **Computer Networks – Complete Beginner-Friendly Notes**
+# **Computer Networks 
 
 ## **1. What is a Computer Network?**
 
