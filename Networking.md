@@ -722,4 +722,73 @@ Submit Answers
 14. What is latency?
 15. What is the Internet?
 
-**Expected Learning Outcome:** Students should understand the fundamentals of computer networks, network types, network devices, topologies, IP addresses, protocols, network security and practical network commands.
+*## **DNS – Domain Name System**
+
+**DNS (Domain Name System)** is a system that converts human-readable domain names into IP addresses so that computers can locate websites on the Internet.
+
+### **Why do we need DNS?**
+
+Computers communicate using IP addresses, but remembering numerical IP addresses for every website is difficult.
+
+For example:
+
+- Domain name: `www.google.com`
+- IP address: A numerical address associated with Google's web server.
+
+DNS acts like a **phonebook of the Internet**.
+
+### **How does DNS work?**
+
+[What Is a Website? A 2026 Guide for Solopreneurs](https://images.openai.com/static-rsc-4/gBn8twebYERPOIcUllq-n0nsK_9CPS8f-HnCvCAcnbacWh7RHOGuNzB-GNgTGqR6lhkDD2HKuN0opjzFuvca7tB_DwbEiG5J_sPgkOPyhLf1d-to4G6bYRnxbJXCSqGU1AEqnyuE4Qbr-BpP3PDlbVZdoXffcKqj4lbIvnCdiNg?purpose=inline)
+
+[nocodewebsitebuilder.com](https://nocodewebsitebuilder.com/blog/what-is-a-website-a-2026-guide-for-solopreneurs?utm_source=chatgpt.com)
+
+1. User enters `www.google.com` in a browser.
+2. Browser checks whether the IP address is already available in its cache.
+3. If necessary, the DNS resolver looks up the domain name.
+4. DNS finds the corresponding IP address.
+5. Browser connects to the server using that IP address.
+6. Website is displayed.
+
+### **Types of DNS Servers**
+
+| DNS Server           | Purpose                                          |
+| -------------------- | ------------------------------------------------ |
+| DNS Resolver         | Receives DNS queries and finds answers           |
+| Root Server          | Directs queries to the appropriate TLD servers   |
+| TLD Server           | Handles extensions such as `.com`, `.org`, `.in` |
+| Authoritative Server | Provides the DNS records for a domain            |
+
+### **Common DNS Records**
+
+| Record | Purpose                                              |
+| ------ | ---------------------------------------------------- |
+| A      | Maps domain to IPv4 address                          |
+| AAAA   | Maps domain to IPv6 address                          |
+| CNAME  | Maps one domain name to another domain name          |
+| MX     | Identifies mail servers                              |
+| NS     | Identifies authoritative name servers                |
+| TXT    | Stores text information, often used for verification |
+
+### **Practical Example**
+
+Open Windows Command Prompt and type:
+
+```
+nslookup google.com
+```
+
+This command displays DNS lookup information, including the resolved IP address.
+
+### **Important Interview Questions**
+
+1. What is DNS?\
+   DNS converts domain names into IP addresses.
+2. Why is DNS called the Internet's phonebook?\
+   Because it helps find the IP address associated with a domain name.
+3. Which command is used to check DNS information?\
+   `nslookup`
+4. What is an A record?\
+   It maps a domain name to an IPv4 address.
+
+**Remember:** DNS = Domain Name → IP Address.
