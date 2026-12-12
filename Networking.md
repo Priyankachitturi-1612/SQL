@@ -1,4 +1,4 @@
-# **Computer Networks 
+# Computer Networks 
 
 ## **1. What is a Computer Network?**
 
@@ -389,7 +389,7 @@ A network protocol is a set of rules that defines how devices communicate and ex
 5. Data is transferred using network protocols.
 6. The browser displays Google's webpage.
 
-## **8. What is Bandwidth and Latency?**
+## 8. What is Bandwidth and Latency?
 
 ### **Bandwidth**
 
