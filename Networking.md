@@ -514,7 +514,483 @@ Open Command Prompt and type:
 ping google.com
 ```
 
-This command checks whether your computer can communicate with Google's server and displays response times when successful.
+# **OSI Model – 7 Layers in Computer Networking**
+
+**OSI stands for Open Systems Interconnection.**
+
+The OSI model is a reference model that explains how data is transferred from one computer to another through a network.
+
+It was developed by the **International Organization for Standardization (ISO)**.
+
+The OSI model contains **7 layers**, and each layer performs a specific function during data communication.
+
+## **1. OSI Model – 7 Layers Diagram**
+
+[🚀 The 7 Layers of the OSI Model – Every Engineer Must Know! | Rocky Bhatia](https://images.openai.com/static-rsc-4/wRzvqrObR_6xEDgt9bcEH30NrkFMwAAVQgqm8ot92XSmzCOys57ZLNchs-_FHOep-YUJQaCQYsNQ_PMQXQVGx-FbKl-rV7ziILwfET1LI1AFHyJmgPc6fxjUhKoAi9xo_2frV3-wO7FUTygdh7EZIhiTHpG1nJL-FRc5h9kMNio?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/posts/rocky-bhatia-a4801010_networking-osimodel-systemdesign-activity-7291417523382587393-u1jH?utm_source=chatgpt.com)
+
+| Layer No. | Layer Name   | Main Function                                        |
+| --------- | ------------ | ---------------------------------------------------- |
+| 7         | Application  | Provides network services to users and applications. |
+| 6         | Presentation | Data translation, encryption and compression.        |
+| 5         | Session      | Establishes and manages communication sessions.      |
+| 4         | Transport    | Provides end-to-end data transmission.               |
+| 3         | Network      | Handles IP addressing and routing.                   |
+| 2         | Data Link    | Handles frames and MAC addresses.                    |
+| 1         | Physical     | Transmits raw bits through physical media.           |
+
+## **2. Explanation of Each Layer**
+
+### **Layer 7: Application Layer**
+
+The Application Layer is the topmost layer of the OSI model.
+
+It provides an interface between the user applications and the network services.
+
+**Functions:**
+
+1. Provides network services to applications.
+2. Allows users to access websites.
+3. Supports sending and receiving emails.
+4. Supports file transfers.
+5. Helps applications communicate over the network.
+
+**Protocols:**
+
+| Protocol | Purpose                              |
+| -------- | ------------------------------------ |
+| HTTP     | Accessing web pages                  |
+| HTTPS    | Secure web communication             |
+| FTP      | Transferring files                   |
+| SMTP     | Sending emails                       |
+| DNS      | Resolving domain names               |
+| DHCP     | Assigning IP addresses automatically |
+
+**Real-time Example:**
+
+When you open Google Chrome and enter www\.google.com, the application layer helps your browser communicate with the web server.
+
+### **Layer 6: Presentation Layer**
+
+The Presentation Layer is responsible for preparing data in a format that the receiving system can understand.
+
+It is also called the **Translation Layer**.
+
+**Functions:**
+
+1. Data translation – Converts data into a suitable format.
+2. Encryption – Converts readable data into an unreadable format to protect it.
+3. Decryption – Converts encrypted data back into readable data.
+4. Compression – Reduces the size of data.
+5. Decompression – Restores compressed data.
+
+**Examples:**
+
+- JPEG – Image format.
+- PNG – Image format.
+- MPEG – Audio/video compression standard.
+- ASCII – Character encoding.
+- TLS/SSL – Security technologies commonly associated with secure communication (often implemented across multiple layers in practice).
+
+**Real-time Example:**
+
+When you send a photograph to someone:
+
+- The image is represented in a suitable format.
+- Data may be compressed to reduce its size.
+- Encryption helps protect the communication.
+- The receiver gets data that can be interpreted and displayed.
+
+### **Layer 5: Session Layer**
+
+The Session Layer establishes, manages and terminates communication sessions between two devices or applications.
+
+A session means an ongoing communication between two systems.
+
+**Functions:**
+
+1. Establishes communication sessions.
+2. Maintains active communication.
+3. Synchronizes data exchange.
+4. Manages dialog between communicating systems.
+5. Terminates communication sessions.
+
+**Real-time Example:**
+
+Suppose you are attending an online meeting.
+
+- You join the meeting.
+- A communication session is established.
+- The session continues while you participate.
+- When you leave the meeting, the session ends.
+
+### **Layer 4: Transport Layer**
+
+The Transport Layer provides end-to-end communication between devices.
+
+It ensures that data is transferred between the source and destination applications.
+
+**Functions:**
+
+1. Divides large data into smaller segments.
+2. Provides error detection.
+3. Controls data flow.
+4. Ensures correct data order when using TCP.
+5. Provides reliable or connectionless transport depending on the protocol.
+6. Uses port numbers to identify applications.
+
+**Protocols:**
+
+**1. TCP – Transmission Control Protocol**
+
+- Connection-oriented.
+- Reliable data transmission.
+- Retransmits lost data.
+- Maintains correct data order.
+
+Example: Downloading a file.
+
+**2. UDP – User Datagram Protocol**
+
+- Connectionless.
+- Does not guarantee delivery.
+- Lower communication overhead.
+- Suitable for real-time communication.
+
+Example: Online gaming and live video calls.
+
+**Real-time Example:**
+
+When you download a PDF, TCP divides the data into segments and checks whether the segments are received correctly.
+
+### **Layer 3: Network Layer**
+
+The Network Layer is responsible for delivering data from the source device to the destination device across different networks.
+
+It mainly handles logical addressing and routing.
+
+**Functions:**
+
+1. Provides logical addressing using IP addresses.
+2. Determines the path for data transmission.
+3. Routes packets between different networks.
+4. Forwards packets towards their destination.
+5. Supports communication across multiple networks.
+
+**Protocols:**
+
+| Protocol | Purpose                                 |
+| -------- | --------------------------------------- |
+| IP       | Logical addressing and packet delivery  |
+| ICMP     | Network error reporting and diagnostics |
+| IPsec    | Security for IP communication           |
+
+**Real-time Example:**
+
+Suppose you are in India and access a website hosted in the USA.
+
+- Your computer sends packets containing the destination IP address.
+- Routers examine the destination address.
+- They forward packets through different networks.
+- Finally, packets reach the destination server.
+
+### **Layer 2: Data Link Layer**
+
+The Data Link Layer is responsible for transferring data between directly connected devices within a network link.
+
+It converts packets into frames.
+
+**Functions:**
+
+1. Converts packets into frames.
+2. Uses MAC addresses for local network communication.
+3. Detects transmission errors.
+4. Controls access to the communication medium.
+5. Supports communication between devices on the same local network.
+
+**Technologies and Protocols:**
+
+- Ethernet (IEEE 802.3)
+- Wi-Fi MAC (IEEE 802.11)
+- PPP (Point-to-Point Protocol)
+
+**Real-time Example:**
+
+When your laptop connects to a Wi-Fi router:
+
+- The laptop uses its MAC address for local network communication.
+- Data is organized into frames.
+- The frames are transmitted to the router.
+
+### **Layer 1: Physical Layer**
+
+The Physical Layer is the bottommost layer of the OSI model.
+
+It is responsible for transmitting raw binary data (0s and 1s) through a physical communication medium.
+
+**Functions:**
+
+1. Transmits bits from one device to another.
+2. Defines cables and connectors.
+3. Defines electrical, optical and radio signal characteristics.
+4. Specifies data transmission speed.
+5. Defines physical network connections.
+
+**Examples:**
+
+- Ethernet cables.
+- Fiber optic cables.
+- Wireless radio signals.
+- Hubs and repeaters.
+- Network connectors.
+
+**Real-time Example:**
+
+When you connect your computer to the internet using an Ethernet cable, electrical or optical signals carry the data through the network medium.
+
+## **3. Data Flow in the OSI Model**
+
+Suppose you send a message through a messaging application.
+
+[Cisco Learning Network](https://images.openai.com/static-rsc-4/RP-G_BZGTzi3aHmxsuYK23ltp3uZKNXAIUkjIWrp9yOjZh-2ks-1jZFSlGU-gVW-IuDs5o-yVS6yusmsTZudIUHoVNC0zky6buXg0kso3IdNEic3gAy7GqmgS5crECuo46edvjaPI9RUdSSxMvE-DRzsOiyykG9bIO9Ie0boDM8?purpose=inline)
+
+[learningnetwork.cisco.com](https://learningnetwork.cisco.com/s/question/0D53i00000Kt7ZWCAZ/tcpsegmentation-and-fragmentation?utm_source=chatgpt.com)
+
+The process at the sender's side:
+
+1. Application Layer – Creates the message or request.
+2. Presentation Layer – Formats, encrypts or compresses data as needed.
+3. Session Layer – Manages the communication session.
+4. Transport Layer – Divides data into segments.
+5. Network Layer – Adds logical addressing information.
+6. Data Link Layer – Organizes data into frames.
+7. Physical Layer – Transmits bits through the network.
+
+At the receiver's side, the data moves from Physical Layer back to Application Layer. This process is called **Decapsulation**.
+
+## **4. PDU – Protocol Data Units**
+
+Each layer handles data in a different form.
+
+| OSI Layer    | Data Unit                      |
+| ------------ | ------------------------------ |
+| Application  | Data                           |
+| Presentation | Data                           |
+| Session      | Data                           |
+| Transport    | Segment (TCP) / Datagram (UDP) |
+| Network      | Packet                         |
+| Data Link    | Frame                          |
+| Physical     | Bits                           |
+
+
+
+## ** TCP/IP Model – 4 Layers **
+
+[一张图带你彻底了解OSI 与 TCP/IP 模型之间的区别，很清晰！-阿里云开发者社区](https://images.openai.com/static-rsc-4/0K2Id4OqWrP0yxnqLuoMkA8C5swAwy_LCqBpW3pR34ikVfZe4n7PQqsmWQFuVslsVmDxkf6k53j74EzneBCDjkJlvYcwuZ22tee5ozsOfazFEIbru-Hm-6nBLbsHBQkr0UDPLrCAS8cqLWALmec4WJRzNIt81i0xb9n60aSjNHg?purpose=inline)
+
+[developer.aliyun.com](https://developer.aliyun.com/article/1631095?utm_source=chatgpt.com)
+
+The four layers from top to bottom are:
+
+| Layer Number | Layer Name           | Main Responsibility                               |
+| ------------ | -------------------- | ------------------------------------------------- |
+| 4            | Application Layer    | Provides network services to applications.        |
+| 3            | Transport Layer      | Provides end-to-end data transmission.            |
+| 2            | Internet Layer       | Handles IP addressing and routing.                |
+| 1            | Network Access Layer | Handles transmission of data through the network. |
+
+## **2. Explanation of Each Layer**
+
+### **Layer 4: Application Layer**
+
+The Application Layer is the topmost layer of the TCP/IP model.
+
+It acts as an interface between the user applications and the network.
+
+**Functions:**
+
+1. Provides network services to applications.
+2. Allows users to access websites.
+3. Supports sending and receiving emails.
+4. Supports file transfers between computers.
+5. Helps applications communicate over the internet.
+
+**Protocols used:**
+
+| Protocol | Full Form / Purpose                 | Example                                  |
+| -------- | ----------------------------------- | ---------------------------------------- |
+| HTTP     | Hypertext Transfer Protocol         | Opening websites                         |
+| HTTPS    | Secure HTTP                         | Online banking                           |
+| FTP      | File Transfer Protocol              | Uploading files                          |
+| SMTP     | Simple Mail Transfer Protocol       | Sending emails                           |
+| DNS      | Domain Name System                  | Converting google.com into an IP address |
+| DHCP     | Dynamic Host Configuration Protocol | Automatically assigning IP addresses     |
+
+**Real-time Example:**
+
+When you open YouTube in Google Chrome:
+
+- You enter the YouTube website address.
+- The browser communicates with the server using application-layer protocols.
+- The application layer helps your browser request and receive website content.
+
+### **Layer 3: Transport Layer**
+
+The Transport Layer is responsible for communication between applications running on different devices.
+
+It provides end-to-end data transmission.
+
+**Functions:**
+
+1. Divides large data into smaller segments.
+2. Provides error detection.
+3. Controls the flow of data.
+4. Maintains the correct order of data when using TCP.
+5. Helps ensure reliable data transmission when using TCP.
+6. Uses port numbers to identify applications.
+
+**Protocols used:**
+
+**1. TCP – Transmission Control Protocol**
+
+- Connection-oriented protocol.
+- Establishes a connection before data transmission.
+- Ensures reliable delivery.
+- Retransmits lost data.
+- Maintains the correct order of data.
+
+Example: Downloading a document.
+
+**2. UDP – User Datagram Protocol**
+
+- Connectionless protocol.
+- Does not establish a connection before sending data.
+- Does not guarantee delivery.
+- Faster with lower communication overhead.
+
+Example: Online gaming and live video calls.
+
+**Real-time Example:**
+
+When you download a PDF:
+
+- TCP divides the data into segments.
+- Sends the segments to your computer.
+- Checks whether data has been received.
+- Retransmits missing data if necessary.
+
+### **Layer 2: Internet Layer**
+
+The Internet Layer is responsible for delivering data packets from the source device to the destination device across different networks.
+
+It determines how packets travel between networks.
+
+**Functions:**
+
+1. Provides logical addressing using IP addresses.
+2. Routes packets from source to destination.
+3. Selects paths for packet delivery.
+4. Helps communicate between different networks.
+
+**Protocols used:**
+
+| Protocol | Purpose                                          |
+| -------- | ------------------------------------------------ |
+| IP       | Provides addressing and packet delivery.         |
+| ICMP     | Reports network errors and supports diagnostics. |
+| IGMP     | Manages IPv4 multicast group membership.         |
+
+**Real-time Example:**
+
+Suppose you are in India and access a website hosted in the USA.
+
+- Your computer has an IP address.
+- The destination server has another IP address.
+- Routers examine the destination IP address.
+- They forward packets through different networks until they reach the destination.
+
+### **Layer 1: Network Access Layer**
+
+The Network Access Layer is the bottommost layer of the TCP/IP model.
+
+It is responsible for transferring data through the actual network connection.
+
+It combines the responsibilities of the Data Link Layer and Physical Layer of the OSI model.
+
+**Functions:**
+
+1. Converts network packets into frames.
+2. Uses MAC addresses for communication within local networks.
+3. Handles data transmission through wired and wireless networks.
+4. Detects certain transmission errors.
+5. Handles access to the network medium.
+
+**Technologies used:**
+
+| Technology | Example                            |
+| ---------- | ---------------------------------- |
+| Ethernet   | Wired network connection           |
+| Wi-Fi      | Wireless internet connection       |
+| Bluetooth  | Short-range wireless communication |
+
+**Real-time Example:**
+
+When you connect your laptop to Wi-Fi:
+
+- Your laptop communicates with the Wi-Fi router.
+- Data is transmitted through wireless signals.
+- The network access layer handles the local network transmission.
+
+## **3. How All Four Layers Work Together**
+
+Example: You open Google on your laptop.
+
+[IoT systems communication protocols – ThinkRobotics.com](https://images.openai.com/static-rsc-4/IH2BQ4QfaeCVlkouHDdDuKIy_aa2G56fljFbhe37taA73PaIcl7zQnV7tD6ueouKREWIbQYLol6fp5KZMWvdrux_gwcdcHMR8kh1VEhgNiimalFrVNUdva0q8d0bOGfSzWIu1Sr4HdWVX04oZEhPPtU1AtrWYN2CP8JSvHjxv74?purpose=inline)
+
+[thinkrobotics.com](https://thinkrobotics.com/blogs/learn/iot-systems-communication-protocols?srsltid=AfmBOorDqw8qmsBAhaaliVpuXRUpJjzIAjnhB-AFBS-DnFY-7xjKYPLe\&utm_source=chatgpt.com)
+
+| Layer          | What happens?                                      |
+| -------------- | -------------------------------------------------- |
+| Application    | Browser requests the Google webpage.               |
+| Transport      | TCP or UDP handles application data transmission.  |
+| Internet       | IP addresses help route packets to Google servers. |
+| Network Access | Data travels through Wi-Fi or Ethernet.            |
+
+At the receiving end, the process happens in reverse. This is called **decapsulation**.
+
+## **4. TCP/IP Model vs OSI Model**
+
+[Understanding Ports, Protocols, and Network Traffic | Medium](https://images.openai.com/static-rsc-4/cLvVis0e2APRUy6evJKJ73B3S0rxhhsFmt_P6yQWMjD-EUIywHb4IIsEk5A_MJH0Ojw0RUAn_KoTX2xw1oBIKfUqZOCmwZ6X8d04vWhm7GuTcwegxiXZPKgzVJ4v1qoauyu5UQHnSoBNE5GcfbQa8Epd5xvEKt5B1y-o3FmhpFk?purpose=inline)
+
+[medium.com](https://medium.com/%40i__am_sooraj/the-traffic-controllers-ports-protocols-and-the-anatomy-of-network-communication-d8d9e5df4567?utm_source=chatgpt.com)
+
+| TCP/IP Model   | OSI Model                            |
+| -------------- | ------------------------------------ |
+| Application    | Application + Presentation + Session |
+| Transport      | Transport                            |
+| Internet       | Network                              |
+| Network Access | Data Link + Physical                 |
+
+## **5. Important Points for Exams**
+
+1. TCP/IP model contains 4 layers.
+2. Application Layer is the topmost layer.
+3. Network Access Layer is the bottommost layer.
+4. TCP and UDP belong to the Transport Layer.
+5. IP belongs to the Internet Layer.
+6. HTTP, HTTPS, FTP, SMTP and DNS belong to the Application Layer.
+7. Ethernet and Wi-Fi are associated with the Network Access Layer.
+8. TCP/IP is the foundation of communication over the Internet.
+
+**Easy way to remember the four layers:**
+
+- Application – What service do we need?
+- Transport – How should data be delivered?
+- Internet – Where should data go?
+- Network Access – How does data travel through the network?
+
+This structure can be used directly as classroom teaching notes.
 
 ## **12. MCQ Practice**
 
