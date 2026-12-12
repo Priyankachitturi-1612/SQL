@@ -1,11 +1,4 @@
-# **Machine Learning – Complete Beginner-Friendly Teaching Material**
-
-
-
-Classroom-ready notes
-
-Concepts + Types + Algorithms + Examples
-
+# Machine Learning 
 
 
 ## **1. What is Machine Learning?**
